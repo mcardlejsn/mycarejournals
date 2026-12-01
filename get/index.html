@@ -83,20 +83,19 @@
       </div>
 
       <div id="ios-message" hidden>
-        <p class="lead">The iPhone version is coming soon. For now, you can learn more about My Care Journals on the website.</p>
+        <p class="lead">Opening My Care Journals in the App Store…</p>
         <div class="actions">
-          <a class="button primary" href="/#iphone-updates">Notify me when it’s available</a>
+          <a class="button primary" href="https://apps.apple.com/app/my-care-journals/id6818978002">Open App Store</a>
         </div>
-        <p class="status">This page will send iPhone users to the App Store once the iOS version is available.</p>
       </div>
 
-      <div id="other-message" hidden>
+      <div id="other-message">
         <p class="lead">Choose where you’d like to continue.</p>
         <div class="actions">
           <a class="button primary" href="https://play.google.com/store/apps/details?id=com.mycarejournals.app">Get it on Google Play</a>
+          <a class="button primary" href="https://apps.apple.com/app/my-care-journals/id6818978002">Download on the App Store</a>
           <a class="button secondary" href="/">Visit My Care Journals</a>
         </div>
-        <p class="status">iPhone support is coming soon.</p>
       </div>
 
       <a class="home" href="/">mycarejournals.com</a>
@@ -111,10 +110,13 @@
         (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 
       if (isAndroid) {
+        document.getElementById('other-message').hidden = true;
         document.getElementById('android-message').hidden = false;
         window.location.replace('https://play.google.com/store/apps/details?id=com.mycarejournals.app');
       } else if (isIOS) {
+        document.getElementById('other-message').hidden = true;
         document.getElementById('ios-message').hidden = false;
+        window.location.replace('https://apps.apple.com/app/my-care-journals/id6818978002');
       } else {
         document.getElementById('other-message').hidden = false;
       }
