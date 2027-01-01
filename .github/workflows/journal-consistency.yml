@@ -1,0 +1,16 @@
+name: Journal page consistency
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check-journal-pages:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify shared journal styles and cover sizes
+        run: python3 tools/check-journal-pages.py
