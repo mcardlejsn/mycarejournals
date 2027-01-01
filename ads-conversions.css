@@ -1,0 +1,8 @@
+.mcj-measurement-panel[hidden], .mcj-measurement-panel [hidden]{display:none!important}
+.mcj-measurement-panel{box-sizing:border-box;max-width:100%;width:100%;padding:16px 24px;background:#112636;color:#edf8f6;border-bottom:1px solid #31515c;font:16px/1.5 system-ui,sans-serif}
+.mcj-measurement-panel p{margin:6px 0 12px;color:#edf8f6;max-width:75ch}
+.mcj-measurement-panel div{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.mcj-measurement-panel button,.mcj-measurement-preferences{font:inherit;cursor:pointer;border:1px solid #80e7d5;border-radius:8px;color:#edf8f6;background:#112636;padding:8px 14px}
+.mcj-measurement-panel a{color:#80e7d5;text-decoration:underline}
+.mcj-measurement-preferences{display:block;margin:12px auto;font-size:.85rem}
+.mcj-measurement-panel button:focus-visible,.mcj-measurement-preferences:focus-visible{outline:3px solid #80e7d5;outline-offset:3px}

@@ -86,3 +86,46 @@ reproduces the original file exactly, including the Cloudflare analytics script.
 
 A browser layout inspection and a live test of this hosted Worker are still pending.
 The earlier Python chatbot successfully generated a live answer on your computer.
+
+## Journal page consistency
+
+Every individual journal page uses `/journal-pages.css`. When adding a new
+journal, copy an existing journal page, change its content and metadata, and keep
+the cover image markup at `width="240" height="240"`. Export square WebP journal
+covers at 640 × 640, preserving the established artwork proportions and colors.
+Do not add local style overrides for journal cover sizing.
+
+Before publishing, run from the website root:
+
+```bash
+python3 tools/check-journal-pages.py
+```
+
+The check requires only Python's standard library. It discovers all individual
+journal pages, confirms that they use the shared stylesheet and the same HTML
+dimensions, and reads each WebP's actual dimensions. The included GitHub Actions
+workflow runs this check on pushes and pull requests; it does not deploy the site.
+
+## Optional ChatGPT Ads website measurement
+
+The supplied website pixel and custom `app_store_click` event are implemented
+in `ads-conversions.js` and remain disabled by default. No mobile app changes
+are needed. Before enabling:
+
+1. In Ads Manager, open Conversions → Data sources → My first pixel, and
+   turn off automatic advanced matching. Confirm that the setting is off.
+2. Review the website privacy notice. Then change
+   `const MEASUREMENT_ENABLED = false;` to `true` in ads-conversions.js.
+3. Publish through the usual website workflow. Consent is optional and
+   defaults to no measurement; visitors may change their choice at any time.
+4. In Ads Manager, test the source at the English home page. On the test
+   page, allow measurement and click a store link; verify that
+   `app_store_click` appears in the Event Stream. Test events may count in
+   reporting. Attach the conversion event to the existing campaign for
+   measurement. Custom events cannot optimize campaign delivery.
+
+The integration covers actual clicks on the two My Care Journals store links
+on the English and Bangla home pages and the download page. Automatic mobile
+store redirects are deliberately not counted; no page-view events are sent.
+No pixel is installed on individual condition pages or the mobile apps.
+Website measurement does not confirm app installations.

@@ -1,0 +1,25 @@
+/* Shared layout for every journal page. */
+*{box-sizing:border-box}
+body{margin:0;background:#08131e;color:#edf8f6;font:16px/1.7 system-ui,-apple-system,Segoe UI,sans-serif}
+a{color:#80e7d5}
+header,footer{background:#0d2030;padding:18px max(22px,calc((100% - 1050px)/2))}
+header{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+header a{text-decoration:none;font-weight:700}
+main{max-width:1050px;margin:auto;padding:54px 24px 75px}
+.eyebrow{color:#7ce0ce;text-transform:uppercase;font-size:.78rem;letter-spacing:.12em;font-weight:700}
+h1,h2{font-family:Georgia,serif;line-height:1.15}
+h1{font-size:clamp(2.3rem,5vw,4rem);margin:12px 0 24px}
+h2{font-size:1.7rem;margin-top:40px}
+p{color:#c9d9df;max-width:72ch}
+.intro{display:grid;grid-template-columns:1fr 240px;gap:36px;align-items:center}
+.cover{width:100%;max-width:240px;filter:drop-shadow(0 18px 22px #0007)}
+.panel{margin-top:38px;border:1px solid #31515c;background:#112636;padding:25px;border-radius:18px}
+.button{display:inline-block;background:#74dfca;color:#071a22;text-decoration:none;font-weight:800;padding:13px 23px;border-radius:11px;margin-top:12px}
+.small{font-size:.88rem;color:#a9c2c9}
+.screen{width:100%;max-width:330px;border-radius:16px;margin-top:12px}
+footer{font-size:.9rem;color:#b8cbd0}
+@media(max-width:650px){.intro{grid-template-columns:1fr}
+.cover{max-width:160px}
+main{padding-top:34px}}
+.category-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 25px;padding-left:23px;color:#c9d9df;max-width:760px}
+@media(max-width:500px){.category-list{grid-template-columns:1fr}}
