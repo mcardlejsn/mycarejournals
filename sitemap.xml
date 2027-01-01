@@ -1,29 +1,29 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://mycarejournals.com/</loc></url>
-  <url><loc>https://mycarejournals.com/bn/</loc></url>
-  <url><loc>https://mycarejournals.com/get/</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url><loc>https://mycarejournals.com/</loc><image:image><image:loc>https://mycarejournals.com/favicon-512x512.png</image:loc></image:image><image:image><image:loc>https://mycarejournals.com/02_dementia_learn.webp</image:loc></image:image><image:image><image:loc>https://mycarejournals.com/03_safety_checklist.webp</image:loc></image:image><image:image><image:loc>https://mycarejournals.com/parkinsons-journal-screen.png</image:loc></image:image></url>
+  <url><loc>https://mycarejournals.com/bn/</loc><image:image><image:loc>https://mycarejournals.com/favicon-512x512.png</image:loc></image:image><image:image><image:loc>https://mycarejournals.com/02_dementia_learn.webp</image:loc></image:image></url>
+  <url><loc>https://mycarejournals.com/get/</loc><image:image><image:loc>https://mycarejournals.com/favicon-512x512.png</image:loc></image:image></url>
   <url><loc>https://mycarejournals.com/my-care-journals-privacy.html</loc></url>
   <url><loc>https://mycarejournals.com/editorial-standards.html</loc></url>
-  <url><loc>https://mycarejournals.com/parkinsons.html</loc></url>
-  <url><loc>https://mycarejournals.com/dementia.html</loc></url>
-  <url><loc>https://mycarejournals.com/autism.html</loc></url>
-  <url><loc>https://mycarejournals.com/prader-willi-syndrome.html</loc></url>
-  <url><loc>https://mycarejournals.com/intellectual-disability.html</loc></url>
-  <url><loc>https://mycarejournals.com/bipolar-disorder.html</loc></url>
-  <url><loc>https://mycarejournals.com/down-syndrome.html</loc></url>
-  <url><loc>https://mycarejournals.com/schizophrenia.html</loc></url>
-  <url><loc>https://mycarejournals.com/multiple-sclerosis.html</loc></url>
-  <url><loc>https://mycarejournals.com/adhd.html</loc></url>
-  <url><loc>https://mycarejournals.com/cerebral-palsy.html</loc></url>
-  <url><loc>https://mycarejournals.com/fragile-x.html</loc></url>
-  <url><loc>https://mycarejournals.com/epilepsy.html</loc></url>
-  <url><loc>https://mycarejournals.com/generalized-anxiety-disorder.html</loc></url>
-  <url><loc>https://mycarejournals.com/huntingtons-disease.html</loc></url>
-  <url><loc>https://mycarejournals.com/obsessive-compulsive-disorder.html</loc></url>
-  <url><loc>https://mycarejournals.com/major-depressive-disorder.html</loc></url>
-  <url><loc>https://mycarejournals.com/post-traumatic-stress-disorder.html</loc></url>
-  <url><loc>https://mycarejournals.com/angelman-syndrome.html</loc></url>
-  <url><loc>https://mycarejournals.com/als.html</loc></url>
-  <url><loc>https://mycarejournals.com/borderline-personality-disorder.html</loc></url>
+  <url><loc>https://mycarejournals.com/parkinsons.html</loc><image:image><image:loc>https://mycarejournals.com/parkinsons-book-new.webp</image:loc></image:image><image:image><image:loc>https://mycarejournals.com/parkinsons-journal-screen.png</image:loc></image:image></url>
+  <url><loc>https://mycarejournals.com/dementia.html</loc><image:image><image:loc>https://mycarejournals.com/dementia-book-new.webp</image:loc></image:image><image:image><image:loc>https://mycarejournals.com/dementia-journal-screen.png</image:loc></image:image></url>
+  <url><loc>https://mycarejournals.com/autism.html</loc><image:image><image:loc>https://mycarejournals.com/autism-book-new.webp</image:loc></image:image><image:image><image:loc>https://mycarejournals.com/autism-journal-screen.png</image:loc></image:image></url>
+  <url><loc>https://mycarejournals.com/prader-willi-syndrome.html</loc><image:image><image:loc>https://mycarejournals.com/pws-book-new.webp</image:loc></image:image></url>
+  <url><loc>https://mycarejournals.com/intellectual-disability.html</loc><image:image><image:loc>https://mycarejournals.com/intellectual-disability-book.webp</image:loc></image:image></url>
+  <url><loc>https://mycarejournals.com/bipolar-disorder.html</loc><image:image><image:loc>https://mycarejournals.com/bipolar-disorder-book.webp</image:loc></image:image></url>
+  <url><loc>https://mycarejournals.com/down-syndrome.html</loc><image:image><image:loc>https://mycarejournals.com/down-syndrome-book.webp</image:loc></image:image></url>
+  <url><loc>https://mycarejournals.com/schizophrenia.html</loc><image:image><image:loc>https://mycarejournals.com/schizophrenia-book.webp</image:loc></image:image></url>
+  <url><loc>https://mycarejournals.com/multiple-sclerosis.html</loc><image:image><image:loc>https://mycarejournals.com/multiple-sclerosis-book.webp</image:loc></image:image></url>
+  <url><loc>https://mycarejournals.com/adhd.html</loc><image:image><image:loc>https://mycarejournals.com/adhd-book.webp</image:loc></image:image></url>
+  <url><loc>https://mycarejournals.com/cerebral-palsy.html</loc><image:image><image:loc>https://mycarejournals.com/cerebral-palsy-book.webp</image:loc></image:image></url>
+  <url><loc>https://mycarejournals.com/fragile-x.html</loc><image:image><image:loc>https://mycarejournals.com/fragile-x-book.webp</image:loc></image:image></url>
+  <url><loc>https://mycarejournals.com/epilepsy.html</loc><image:image><image:loc>https://mycarejournals.com/epilepsy-journal-icon.webp</image:loc></image:image></url>
+  <url><loc>https://mycarejournals.com/generalized-anxiety-disorder.html</loc><image:image><image:loc>https://mycarejournals.com/generalized-anxiety-disorder-journal-icon.webp</image:loc></image:image></url>
+  <url><loc>https://mycarejournals.com/huntingtons-disease.html</loc><image:image><image:loc>https://mycarejournals.com/huntingtons-disease-journal-icon.webp</image:loc></image:image></url>
+  <url><loc>https://mycarejournals.com/obsessive-compulsive-disorder.html</loc><image:image><image:loc>https://mycarejournals.com/obsessive-compulsive-disorder-journal-icon.webp</image:loc></image:image></url>
+  <url><loc>https://mycarejournals.com/major-depressive-disorder.html</loc><image:image><image:loc>https://mycarejournals.com/major-depressive-disorder-journal-icon.webp</image:loc></image:image></url>
+  <url><loc>https://mycarejournals.com/post-traumatic-stress-disorder.html</loc><image:image><image:loc>https://mycarejournals.com/post-traumatic-stress-disorder-journal-icon.webp</image:loc></image:image></url>
+  <url><loc>https://mycarejournals.com/angelman-syndrome.html</loc><image:image><image:loc>https://mycarejournals.com/angelman-syndrome-journal-icon.webp</image:loc></image:image></url>
+  <url><loc>https://mycarejournals.com/als.html</loc><image:image><image:loc>https://mycarejournals.com/als.webp</image:loc></image:image></url>
+  <url><loc>https://mycarejournals.com/borderline-personality-disorder.html</loc><image:image><image:loc>https://mycarejournals.com/borderline-personality-disorder-journal-icon.webp</image:loc></image:image></url>
 </urlset>
