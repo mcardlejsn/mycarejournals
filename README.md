@@ -108,24 +108,10 @@ workflow runs this check on pushes and pull requests; it does not deploy the sit
 
 ## Optional ChatGPT Ads website measurement
 
-The supplied website pixel and custom `app_store_click` event are implemented
-in `ads-conversions.js` and remain disabled by default. No mobile app changes
-are needed. Before enabling:
-
-1. In Ads Manager, open Conversions → Data sources → My first pixel, and
-   turn off automatic advanced matching. Confirm that the setting is off.
-2. Review the website privacy notice. Then change
-   `const MEASUREMENT_ENABLED = false;` to `true` in ads-conversions.js.
-3. Publish through the usual website workflow. Consent is optional and
-   defaults to no measurement; visitors may change their choice at any time.
-4. In Ads Manager, test the source at the English home page. On the test
-   page, allow measurement and click a store link; verify that
-   `app_store_click` appears in the Event Stream. Test events may count in
-   reporting. Attach the conversion event to the existing campaign for
-   measurement. Custom events cannot optimize campaign delivery.
-
-The integration covers actual clicks on the two My Care Journals store links
-on the English and Bangla home pages and the download page. Automatic mobile
-store redirects are deliberately not counted; no page-view events are sent.
-No pixel is installed on individual condition pages or the mobile apps.
-Website measurement does not confirm app installations.
+The website reports the custom event `app_store_click` through a separate
+Cloudflare Worker using the OpenAI Conversions API. The browser never loads
+the OpenAI measurement pixel or receives the API key. See the deployment
+guide supplied with the Worker. Set `ENDPOINT` in `ads-conversions.js` to the
+deployed Worker's `/event` URL only when ready to enable measurement.
+Consent is required; no page views, automatic store redirects, journal-specific
+pages, or actual app installations are counted. The mobile apps are unchanged.

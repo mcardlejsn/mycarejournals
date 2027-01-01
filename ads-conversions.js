@@ -1,11 +1,11 @@
-/* Website-only, optional ChatGPT Ads measurement.
- * Before setting this to true, disable automatic advanced matching for
- * "My first pixel" in Ads Manager and review the website privacy notice.
+/* Optional, consent-gated website-only ChatGPT Ads measurement.
+ * Set ENDPOINT to the deployed conversion Worker /event URL.
+ * No OpenAI browser SDK or API key is used here.
  */
 (function () {
   'use strict';
-  const MEASUREMENT_ENABLED = false;
-  if (!MEASUREMENT_ENABLED) return;
+  const ENDPOINT = 'https://my-care-journals-conversions.mcardlejsn.workers.dev/event'; // Fill in after deploying the Worker.
+  if (!ENDPOINT) return;
 
   const paths = new Set(['/', '/index.html', '/bn/', '/bn/index.html', '/get/', '/get/index.html']);
   if (!paths.has(location.pathname)) return;
@@ -18,8 +18,7 @@
   }
 
   const key = 'mcj_ads_measurement_consent_v1';
-  const pixelId = 'DCY1PZCs2Mi98PpNgeDThn';
-  const sdk = 'https://bzrcdn.openai.com/sdk/oaiq.min.js';
+  const referenceKey = 'mcj_ads_click_reference_v1';
   const bangla = document.documentElement.lang.toLowerCase().startsWith('bn');
   const words = bangla ? {
     title: 'ঐচ্ছিক বিজ্ঞাপন পরিমাপ',
@@ -32,42 +31,24 @@
   };
 
   let choice = null;
-  let ready = false;
-  let initialized = false;
+
   const gpc = navigator.globalPrivacyControl === true;
   try { choice = localStorage.getItem(key); } catch (_) {}
   if (gpc) choice = 'denied';
 
-  function startPixel() {
-    if (initialized || choice !== 'allowed' || gpc) return;
-    initialized = true;
-    // Load no third-party code until affirmative consent.
-    if (!window.oaiq) {
-      const q = function () { q.q.push(arguments); };
-      q.q = [];
-      window.oaiq = q;
+  function saveReference() {
+    if (choice !== 'allowed' || gpc) return;
+    const reference = new URLSearchParams(location.search).get('oppref');
+    if (reference && reference.length <= 1024) {
+      try { sessionStorage.setItem(referenceKey, reference); } catch (_) {}
     }
-    window.oaiq('consent', false);
-    window.oaiq('init', { pixelId: pixelId, debug: false });
-    window.oaiq('consent', true);
-    const script = document.createElement('script');
-    script.async = true;
-    script.src = sdk;
-    script.referrerPolicy = 'no-referrer';
-    script.addEventListener('load', function () { ready = true; });
-    script.addEventListener('error', function () { ready = false; });
-    document.head.appendChild(script);
   }
 
   function setChoice(value) {
     choice = gpc ? 'denied' : value;
     try { localStorage.setItem(key, choice); } catch (_) {}
-    if (choice === 'allowed') {
-      if (initialized) window.oaiq('consent', true);
-      else startPixel();
-    } else if (initialized) {
-      window.oaiq('consent', false);
-    }
+    if (choice === 'allowed') saveReference();
+    else { try { sessionStorage.removeItem(referenceKey); } catch (_) {} }
     panel.hidden = true;
     preferences.focus();
   }
@@ -105,11 +86,12 @@
   preferences.className = 'mcj-measurement-preferences';
   (document.querySelector('footer') || document.querySelector('main') || document.body).append(preferences);
   if (gpc) allow.hidden = true;
-  if (choice === 'allowed') startPixel();
+  if (choice === 'allowed') saveReference();
+  else { try { sessionStorage.removeItem(referenceKey); } catch (_) {} }
 
   // Count only genuine store link clicks; no page view or automatic redirect event.
   function measure(event) {
-    if (!event.isTrusted || choice !== 'allowed' || !ready || gpc) return;
+    if (!event.isTrusted || choice !== 'allowed' || gpc) return;
     if (event.type === 'auxclick' && event.button !== 1) return;
     const target = event.target;
     const link = target && typeof target.closest === 'function' ? target.closest('a[href]') : null;
@@ -122,8 +104,15 @@
       url.pathname.endsWith('/id6818978002');
     if (!playStore && !appStore) return;
     try {
-      window.oaiq('measure', 'custom', { type: 'custom' },
-        { custom_event_name: 'app_store_click', opt_out: true });
+      let reference = new URLSearchParams(location.search).get('oppref');
+      if (!reference) { try { reference = sessionStorage.getItem(referenceKey); } catch (_) {} }
+      const event = { id: crypto.randomUUID(), timestamp_ms: Date.now(), path: location.pathname };
+      if (reference && reference.length <= 1024) event.oppref = reference;
+      // Keep the store navigation independent from measurement.
+      fetch(ENDPOINT, { method: 'POST', mode: 'cors', credentials: 'omit',
+        referrerPolicy: 'no-referrer', keepalive: true,
+        headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+        body: JSON.stringify(event) }).catch(function () {});
     } catch (_) {
       // Measurement failures must never interfere with store navigation.
     }
